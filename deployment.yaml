@@ -1,0 +1,21 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-app
+  template:
+    metadata:
+      labels:
+        app: poc-app
+    spec:
+      containers:
+      - name: web
+        # Update this line to match the new Artifact Registry path
+        image: us-central1-docker.pkg.dev/cloudbuild-kctl-k8s/poc-repo/poc-app:latest
+        ports:
+        - containerPort: 80
